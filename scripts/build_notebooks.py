@@ -717,6 +717,8 @@ def setup_cells():
 def notebook(cells, name):
     nb = nbf.v4.new_notebook()
     nb.cells = cells
+    for i, cell in enumerate(nb.cells):  # stable ids -> no diff noise when rebuilding
+        cell["id"] = f"cell-{i:02d}"
     nb.metadata = {"colab": {"name": name, "provenance": []},
                    "kernelspec": {"name": "python3", "display_name": "Python 3"},
                    "language_info": {"name": "python"}}
